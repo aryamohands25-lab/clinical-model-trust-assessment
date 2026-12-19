@@ -10,20 +10,20 @@ The pipeline ends with an auto-generated **trust assessment report** with a verd
 
 **Stack:** Python, scikit-learn, SHAP, pandas, matplotlib, pytest
 
-> All data is \*\*synthetic\*\* (4 simulated hospital sites with different case-mix and lab offsets). No real patient data is used or included.
+> All data is \\\\\\\*\\\\\\\*synthetic\\\\\\\*\\\\\\\* (4 simulated hospital sites with different case-mix and lab offsets). No real patient data is used or included.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/aryamohands25-lab/clinical-model-trust-assessment.git
 cd clinical-model-trust-assessment
-python -m venv .venv \&\& source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
+python -m venv .venv \\\\\\\&\\\\\\\& source .venv/bin/activate   # Windows: .venv\\\\\\\\Scripts\\\\\\\\activate
 pip install -r requirements.txt
-python -m src.run\_assessment --patient SYN0504
+python -m src.run\\\\\\\_assessment --patient SYN0504
 pytest
 ```
 
-Outputs land in `reports/`: `trust\_assessment.md`, `metrics.json`, `site\_metrics.csv`, `figures/shap\_summary.png`, `figures/patient\_shap.png`.
+Outputs land in `reports/`: `trust\\\\\\\_assessment.md`, `metrics.json`, `site\\\\\\\_metrics.csv`, `figures/shap\\\\\\\_summary.png`, `figures/patient\\\\\\\_shap.png`.
 
 ## Project structure
 
@@ -35,8 +35,8 @@ src/
   fairness.py        per-site metrics, gaps, leave-one-site-out
   privacy.py         membership inference + k-anonymity
   report.py          builds the markdown assessment
-  run\_assessment.py  CLI entry point
-tests/test\_pipeline.py
+  run\\\\\\\_assessment.py  CLI entry point
+tests/test\\\\\\\_pipeline.py
 reports/             generated results (committed as an example run)
 ```
 
@@ -55,9 +55,11 @@ reports/             generated results (committed as an example run)
 * Site AUROC ranges from about 0.66 (Site\_A) to 0.83 (Site\_D), and sensitivity at a 0.5 threshold ranges from about 8% to 38%, so the verdict is **conditional: do not deploy without per-site recalibration or threshold tuning**.
 * Membership-inference AUC is close to 0.5 and no quasi-identifier group is smaller than 5, so privacy risk is low for this model.
 * !\[SHAP summary](reports/figures/shap\_summary.png)
+* 
 * !\[Individual patient explanation](reports/figures/patient\_shap.png)
+* 
 
-Re-run the pipeline to see exact numbers in `reports/trust\_assessment.md`.
+Re-run the pipeline to see exact numbers in `reports/trust\\\\\\\_assessment.md`.
 
 ## Limitations
 
