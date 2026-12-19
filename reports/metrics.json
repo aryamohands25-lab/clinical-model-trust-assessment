@@ -1,0 +1,37 @@
+{
+  "performance": {
+    "auroc_train": 0.8185909135511727,
+    "auroc_test": 0.7679759714138993
+  },
+  "local": {
+    "patient": "SYN0504",
+    "risk": 0.13316295210297915,
+    "true_outcome": 0,
+    "top_drivers": {
+      "age": 0.5098135893095564,
+      "heart_rate": -0.28196102555234964,
+      "systolic_bp": 0.15550841038297547
+    }
+  },
+  "fairness_gaps": {
+    "auroc_gap": 0.1624882733309233,
+    "tpr_gap (equal opportunity)": 0.30235849056603775,
+    "fpr_gap": 0.042681330191149516,
+    "selection_rate_gap (demographic parity)": 0.1233166301284059,
+    "calibration_gap": 0.03198593906189734
+  },
+  "loso": {
+    "Site_A": 0.7098627628492655,
+    "Site_B": 0.7431349184856199,
+    "Site_C": 0.7454310855402317,
+    "Site_D": 0.7835194045720362
+  },
+  "privacy": {
+    "mia_auc": 0.5086447916666667,
+    "k_anon": {
+      "min_k": 13,
+      "pct_rows_k_lt_5": 0.0,
+      "n_equivalence_classes": 32
+    }
+  }
+}
