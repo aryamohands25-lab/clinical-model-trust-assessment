@@ -10,20 +10,20 @@ The pipeline ends with an auto-generated **trust assessment report** with a verd
 
 **Stack:** Python, scikit-learn, SHAP, pandas, matplotlib, pytest
 
-> All data is **synthetic** (4 simulated hospital sites with different case-mix and lab offsets). No real patient data is used or included.
+> All data is \*\*synthetic\*\* (4 simulated hospital sites with different case-mix and lab offsets). No real patient data is used or included.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/aryamohands25-lab/clinical-model-trust-assessment.git
 cd clinical-model-trust-assessment
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv \&\& source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
-python -m src.run_assessment --patient SYN0504
+python -m src.run\_assessment --patient SYN0504
 pytest
 ```
 
-Outputs land in `reports/`: `trust_assessment.md`, `metrics.json`, `site_metrics.csv`, `figures/shap_summary.png`, `figures/patient_shap.png`.
+Outputs land in `reports/`: `trust\_assessment.md`, `metrics.json`, `site\_metrics.csv`, `figures/shap\_summary.png`, `figures/patient\_shap.png`.
 
 ## Project structure
 
@@ -35,27 +35,29 @@ src/
   fairness.py        per-site metrics, gaps, leave-one-site-out
   privacy.py         membership inference + k-anonymity
   report.py          builds the markdown assessment
-  run_assessment.py  CLI entry point
-tests/test_pipeline.py
+  run\_assessment.py  CLI entry point
+tests/test\_pipeline.py
 reports/             generated results (committed as an example run)
 ```
 
 ## Method
 
-| Area | Checks | Flag threshold |
-|---|---|---|
-| Explainability | mean abs SHAP (global and by site), waterfall-style plot for one patient | n/a (interpretive) |
-| Fairness | AUROC, TPR (equal opportunity), FPR, selection rate (demographic parity), calibration by site | AUROC gap > 0.05, TPR gap > 0.10, calibration gap > 0.03 |
-| Generalisation | train on three sites, test on the fourth | compare with in-site AUROC |
-| Privacy | confidence-based membership inference AUC; k-anonymity on age band, sex, site | attack AUC > 0.60; > 5% of records with k < 5 |
+|Area|Checks|Flag threshold|
+|-|-|-|
+|Explainability|mean abs SHAP (global and by site), waterfall-style plot for one patient|n/a (interpretive)|
+|Fairness|AUROC, TPR (equal opportunity), FPR, selection rate (demographic parity), calibration by site|AUROC gap > 0.05, TPR gap > 0.10, calibration gap > 0.03|
+|Generalisation|train on three sites, test on the fourth|compare with in-site AUROC|
+|Privacy|confidence-based membership inference AUC; k-anonymity on age band, sex, site|attack AUC > 0.60; > 5% of records with k < 5|
 
 ## Example findings (seed 42)
 
-- Test AUROC about 0.77; top drivers are lactate, age and systolic BP.
-- Site AUROC ranges from about 0.66 (Site_A) to 0.83 (Site_D), and sensitivity at a 0.5 threshold ranges from about 8% to 38%, so the verdict is **conditional: do not deploy without per-site recalibration or threshold tuning**.
-- Membership-inference AUC is close to 0.5 and no quasi-identifier group is smaller than 5, so privacy risk is low for this model.
+* Test AUROC about 0.77; top drivers are lactate, age and systolic BP.
+* Site AUROC ranges from about 0.66 (Site\_A) to 0.83 (Site\_D), and sensitivity at a 0.5 threshold ranges from about 8% to 38%, so the verdict is **conditional: do not deploy without per-site recalibration or threshold tuning**.
+* Membership-inference AUC is close to 0.5 and no quasi-identifier group is smaller than 5, so privacy risk is low for this model.
+* !\[SHAP summary](reports/figures/shap\_summary.png)
+* !\[Individual patient explanation](reports/figures/patient\_shap.png)
 
-Re-run the pipeline to see exact numbers in `reports/trust_assessment.md`.
+Re-run the pipeline to see exact numbers in `reports/trust\_assessment.md`.
 
 ## Limitations
 
@@ -66,3 +68,4 @@ Synthetic data; single train/test split; one simple attack for privacy; fairness
 Arya Mohan G. · MSc Data Science and Bio-AI, Digital University Kerala · [LinkedIn](https://linkedin.com/in/arya-mohan-g-5575bb335) · [GitHub](https://github.com/aryamohands25-lab)
 
 Licensed under MIT.
+
