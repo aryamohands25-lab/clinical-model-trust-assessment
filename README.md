@@ -142,20 +142,13 @@ reports/             generated results (committed as an example run)
 
 \- Site AUROC ranges from about 0.66 (Site\_A) to 0.83 (Site\_D), and sensitivity at a 0.5 threshold ranges from about 8% to 38%, so the verdict is \*\*conditional: do not deploy without per-site recalibration or threshold tuning\*\*.
 
-\- Membership-inference AUC is close to 0.5 and no quasi-identifier group is smaller than 5, so privacy risk is low for this model.
+- Membership-inference AUC is close to 0.5 and no quasi-identifier group is smaller than 5, so privacy risk is low for this model.
 
+![SHAP summary](reports/figures/shap_summary.png)
 
+![Individual patient explanation](reports/figures/patient_shap.png)
 
-!\[SHAP summary](reports/figures/shap\_summary.png)
-
-
-
-!\[Individual patient explanation](reports/figures/patient\_shap.png)
-
-
-
-Re-run the pipeline to see exact numbers in `reports/trustassessment.md`.
-
+Re-run the pipeline to see exact numbers in `reports/trust_assessment.md`.
 
 
 \## Limitations
